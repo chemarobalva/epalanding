@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPA · Earlypreneur Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0D0D0D;
+    --white: #F7F4EF;
+    --red: #E63624;
+    --blue: #4B6FD4;
+    --yellow: #F5C842;
+    --orange: #F07D3A;
+    --green: #2AB574;
+    --font-display: 'Archivo Black', sans-serif;
+    --font-body: 'Archivo', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 3rem 1.25rem 2.5rem;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    border: 1px solid rgba(245,200,66,0.4);
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.1s forwards;
+  }
+
+  .hero-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 7.5vw, 5rem);
+    line-height: 1.0;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.25s forwards;
+  }
+
+  .hero h1 .line { display: block; }
+
+  .hero h1 .accent {
+    color: var(--yellow);
+    display: block;
+    font-size: clamp(1.4rem, 6.5vw, 4.5rem);
+  }
+
+  .hero-body {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: rgba(247,244,239,0.65);
+    max-width: 36ch;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s forwards;
+  }
+
+  .hero-body strong { color: var(--white); font-weight: 600; }
+
+  .hero-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.55s forwards;
+  }
+
+  .hero-bottom-stat span {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .hero-bottom-stat small {
+    font-size: 0.7rem;
+    color: rgba(247,244,239,0.4);
+    line-height: 1.3;
+    display: block;
+    margin-top: 0.25rem;
+    max-width: 14ch;
+  }
+
+  .hero-scroll-cta {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,244,239,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 0.25rem;
+  }
+
+  .hero-scroll-cta::after {
+    content: '↓';
+    font-size: 1rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ── BLOQUE PROBLEMA ── */
+  .bloque-rojo {
+    background: var(--red);
+    padding: 3rem 1.25rem;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.75rem;
+    display: block;
+  }
+
+  .eyebrow-dark { color: rgba(0,0,0,0.45); }
+  .eyebrow-light { color: rgba(247,244,239,0.3); }
+  .eyebrow-mid { color: rgba(13,13,13,0.35); }
+
+  .bloque-rojo p {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 7vw, 2.5rem);
+    line-height: 1.1;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── BLOQUE SOLUCIÓN ── */
+  .bloque-solucion {
+    background: var(--white);
+    padding: 3rem 1.25rem;
+    border-top: 3px solid var(--black);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-family: 'Archivo', sans-serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .bloque-solucion .section-title { color: var(--black); }
+  .bloque-solucion .section-title em { color: var(--red); }
+
+  .bloque-solucion p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(13,13,13,0.65);
+  }
+
+  .callout {
+    background: var(--black);
+    color: var(--white);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-radius: 2px;
+  }
+
+  .callout p {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--white);
+  }
+
+  .callout strong { color: var(--yellow); }
+
+  /* ── NIVELES ── */
+  .niveles-section {
+    background: var(--black);
+    padding: 3rem 1.25rem;
+  }
+
+  .niveles-section .section-title {
+    color: var(--white);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .niveles-section .section-title em {
+    color: var(--yellow);
+    text-transform: none;
+  }
+
+  .niveles-stack {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(247,244,239,0.12);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .nivel-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    border-bottom: 1px solid rgba(247,244,239,0.1);
+  }
+
+  .nivel-item:last-child { border-bottom: none; }
+  .nivel-item:nth-child(1) { background: rgba(70,107,220,0.15); }
+  .nivel-item:nth-child(2) { background: rgba(42,181,116,0.12); }
+  .nivel-item:nth-child(3) { background: rgba(245,200,66,0.1); }
+  .nivel-item:nth-child(4) { background: rgba(240,125,58,0.12); }
+  .nivel-item:nth-child(5) { background: rgba(230,54,36,0.12); }
+
+  .nivel-num-col {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1.25rem 0;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    color: rgba(247,244,239,0.3);
+    border-right: 1px solid rgba(247,244,239,0.1);
+  }
+
+  .nivel-content { padding: 1.25rem; }
+
+  .nivel-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+  }
+
+  .nivel-item:nth-child(1) .nivel-tag { background: rgba(70,107,220,0.35); color: #a0b4f5; }
+  .nivel-item:nth-child(2) .nivel-tag { background: rgba(42,181,116,0.3); color: #7de0b4; }
+  .nivel-item:nth-child(3) .nivel-tag { background: rgba(245,200,66,0.25); color: #f5c842; }
+  .nivel-item:nth-child(4) .nivel-tag { background: rgba(240,125,58,0.3); color: #f5a87a; }
+  .nivel-item:nth-child(5) .nivel-tag { background: rgba(230,54,36,0.3); color: #f08070; }
+
+  .nivel-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+  }
+
+  .nivel-desc-text {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: rgba(247,244,239,0.5);
+  }
+
+  .niveles-nota {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--yellow);
+    background: rgba(245,200,66,0.08);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: rgba(247,244,239,0.6);
+  }
+
+  .niveles-nota strong { color: var(--yellow); }
+
+  /* ── BENEFICIOS ── */
+  .beneficios-section {
+    background: var(--white);
+    padding: 3rem 1.25rem;
+    border-top: 3px solid var(--black);
+  }
+
+  .beneficios-section .section-title {
+    color: var(--black);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .beneficios-section .section-title em {
+    color: var(--red);
+    text-transform: none;
+  }
+
+  .beneficios-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    border: 2px solid var(--black);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .beneficio-card {
+    padding: 1.5rem;
+    border-bottom: 2px solid var(--black);
+  }
+
+  .beneficio-card:last-child { border-bottom: none; }
+  .beneficio-card:nth-child(1) { background: var(--blue); color: var(--white); }
+  .beneficio-card:nth-child(2) { background: var(--green); color: var(--black); }
+  .beneficio-card:nth-child(3) { background: var(--yellow); color: var(--black); }
+  .beneficio-card:nth-child(4) { background: var(--orange); color: var(--black); }
+
+  .beneficio-who {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .beneficio-card:nth-child(1) .beneficio-who { color: rgba(247,244,239,0.7); }
+
+  .beneficio-text {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── CIERRE ── */
+  .cierre {
+    background: var(--red);
+    padding: 4rem 1.25rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cierre h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 9vw, 3.5rem);
+    line-height: 1.0;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .cierre h2 .invert {
+    background: var(--black);
+    color: var(--red);
+    padding: 0 0.15em;
+    display: inline;
+  }
+
+  .cierre-sub {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: rgba(0,0,0,0.6);
+    max-width: 32ch;
+    margin-bottom: 2rem;
+  }
+
+  .cierre-nota {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(0,0,0,0.45);
+  }
+
+  .big-deco {
+    position: absolute;
+    bottom: -2rem;
+    right: -1rem;
+    font-family: var(--font-display);
+    font-size: 9rem;
+    color: rgba(0,0,0,0.07);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    padding: 1.5rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.7rem;
+    color: rgba(247,244,239,0.25);
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+  .r2 { transition-delay: 0.1s; }
+  .r3 { transition-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="hero-tag">Earlypreneur Academy · EPA</span>
+  </div>
+
+  <div class="hero-main">
+    <h1>
+      <span class="line">Tu colegio,</span>
+      <span class="line">formando</span>
+      <span class="accent">empren&shy;dedores</span>
+      <span class="line">desde los 3 años.</span>
+    </h1>
+    <p class="hero-body">
+      Un programa <strong>real</strong> de emprendimiento infantil que llega a tu escuela, enriquece tu propuesta educativa y genera un ingreso extra — <strong>sin que tengas que operarlo tú.</strong>
+    </p>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-bottom-stat">
+      <span>+3K</span>
+      <small>Colegios privados compitiendo por los mismos alumnos</small>
+    </div>
+    <div class="hero-bottom-stat">
+      <span>0</span>
+      <small>Que pueden mostrar cómo forman emprendedores de verdad</small>
+    </div>
+    <div class="hero-scroll-cta">Ver</div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="bloque-rojo reveal">
+  <span class="eyebrow eyebrow-dark">El problema</span>
+  <p>Los papás ya no buscan solo un "buen colegio". Buscan uno que prepare a su hijo para el mundo real. ¿Cuántos pueden demostrar que lo hacen?</p>
+</section>
+
+<!-- SOLUCIÓN -->
+<section class="bloque-solucion">
+  <span class="eyebrow eyebrow-mid reveal">La solución</span>
+  <h2 class="section-title reveal">No es un taller.<br>No es una charla.<br>Es <em>formación estructurada</em><br>que dura años.</h2>
+  <p class="reveal">La mayoría de los colegios compiten con los mismos argumentos: instalaciones, valores, resultados académicos. Todo eso importa. Pero ya no alcanza para destacar.</p>
+
+  <div class="callout reveal r2">
+    <p><strong>EPA resuelve exactamente eso.</strong> Es un modelo de formación emprendedora que acompaña a los niños durante años — y que tú puedes ofrecer como parte de tu propuesta de valor. Nosotros lo operamos. Tú te llevas el crédito.</p>
+  </div>
+</section>
+
+<!-- NIVELES -->
+<section class="niveles-section">
+  <span class="eyebrow eyebrow-light reveal">Cómo funciona</span>
+  <h2 class="section-title reveal">Cinco niveles.<br>Un niño que crece<br><em>sabiendo crear.</em></h2>
+
+  <div class="niveles-stack reveal">
+    <div class="nivel-item">
+      <div class="nivel-num-col">01</div>
+      <div class="nivel-content">
+        <span class="nivel-tag">3–5 años</span>
+        <p class="nivel-name">EPA Kids</p>
+        <p class="nivel-desc-text">Imaginación dirigida. Los niños aprenden a observar problemas y pensar en soluciones, jugando.</p>
+      </div>
+    </div>
+    <div class="nivel-item">
+      <div class="nivel-num-col">02</div>
+      <div class="nivel-content">
+        <span class="nivel-tag">5–8 años</span>
+        <p class="nivel-name">Semillas</p>
+        <p class="nivel-desc-text">Primeros proyectos reales. Trabajo en equipo, presentaciones sencillas, primeras ferias.</p>
+      </div>
+    </div>
+    <div class="nivel-item">
+      <div class="nivel-num-col">03</div>
+      <div class="nivel-content">
+        <span class="nivel-tag">8–12 años</span>
+        <p class="nivel-name">Soñadores</p>
+        <p class="nivel-desc-text">Prototipado y mentalidad de negocio. Diseñan productos y los presentan ante jueces reales.</p>
+      </div>
+    </div>
+    <div class="nivel-item">
+      <div class="nivel-num-col">04</div>
+      <div class="nivel-content">
+        <span class="nivel-tag">12–15 años</span>
+        <p class="nivel-name">Exploradores</p>
+        <p class="nivel-desc-text">Proyectos con impacto real. Pitch, finanzas básicas, iteración. Emprendimiento en serio.</p>
+      </div>
+    </div>
+    <div class="nivel-item">
+      <div class="nivel-num-col">05</div>
+      <div class="nivel-content">
+        <span class="nivel-tag">15–19 años</span>
+        <p class="nivel-name">Planeadores</p>
+        <p class="nivel-desc-text">Proyectos vinculados con mercado real. Preparación para la vida universitaria y profesional.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="niveles-nota reveal r2"><strong>Cero operación de tu parte.</strong> El programa entra como extracurricular o se integra al currículo. Nosotros lo corremos. Tú te llevas el crédito.</p>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="beneficios-section">
+  <span class="eyebrow eyebrow-mid reveal">Por qué conviene</span>
+  <h2 class="section-title reveal">Cuatro partes ganan.<br><em>Todos</em> salen mejor.</h2>
+
+  <div class="beneficios-grid reveal">
+    <div class="beneficio-card">
+      <span class="beneficio-who">Tu colegio</span>
+      <p class="beneficio-text">Diferenciación real y visible. Ingreso adicional. Padres más comprometidos.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-who">Las familias</span>
+      <p class="beneficio-text">Un camino claro de formación desde los 3 hasta los 19 años.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-who">Los niños</span>
+      <p class="beneficio-text">Confianza. Creatividad. Capacidad de ejecutar ideas desde pequeños.</p>
+    </div>
+    <div class="beneficio-card">
+      <span class="beneficio-who">Tu ventaja competitiva</span>
+      <p class="beneficio-text">Mientras otros prometen "formación integral", tú puedes mostrar cómo se ve en la práctica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="cierre">
+  <span class="eyebrow eyebrow-dark reveal">Una última pregunta</span>
+  <h2 class="reveal">El colegio<br>que entre primero<br>no solo tendrá<br>el programa —<br>tendrá <span class="invert">la ventaja.</span></h2>
+  <p class="cierre-sub reveal r2">Y eso, en educación, vale mucho. El segundo lugar no tiene el mismo peso.</p>
+  <p class="cierre-nota reveal r3">¿Quieres ser ese colegio?</p>
+  <div class="big-deco" aria-hidden="true">EPA</div>
+</section>
+
+<footer>
+  <p>Earlypreneur Academy</p>
+  <p>EPA · 2025</p>
+</footer>
+
+<script>
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+</script>
+
+</body>
+</html>
